@@ -34,18 +34,46 @@ export class EventList {
       location: 'Student club',
       capacity: 30,
     },
+    {
+      id: 4,
+      title: 'Christmas Market',
+      description: 'Enjoy the best Christmas in the world!',
+      date: '2026-12-24T20:00',
+      location: 'Market Square',
+      capacity: 200,
+    },
   ]);
 
   search = signal('');
+  sortBy = signal<'date' | 'title'>('date');
 
   visibleEvents = computed(() => {
     const q = this.search().toLowerCase();
-    return this.events().filter((e) => e.title.toLowerCase().includes(q));
+    const filtered = this.events().filter((e) => e.title.toLowerCase().includes(q));
+
+    return [...filtered].sort((a, b) =>
+      this.sortBy() === 'title'
+        ? a.title.localeCompare(b.title)
+        : a.date.localeCompare(b.date)
+    );
   });
 
-  lastInterest = signal<string | null>(null);
+  upcomingEvents = computed(() =>
+    this.visibleEvents().filter((e) => new Date(e.date) > new Date())
+  );
 
-  onInterested(event: CampusEvent) {
-    this.lastInterest.set(event.title);
+  pastEvents = computed(() =>
+    this.visibleEvents().filter((e) => new Date(e.date) <= new Date())
+  );
+
+favourites = signal<number[]>([]);
+
+toggleFavourite(event: CampusEvent) {
+  const id = event.id;
+  if (this.favourites().includes(id)) {
+    this.favourites.set(this.favourites().filter((x) => x !== id));
+  } else {
+    this.favourites.set([...this.favourites(), id]);
   }
+}
 }

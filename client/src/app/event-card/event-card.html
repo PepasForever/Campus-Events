@@ -1,9 +1,14 @@
-<article class="card">
+<article class="card" [class.favourite]="favourite()">
   <p class="date">{{ event().date | date: 'EEE d MMM, HH:mm' }}</p>
-  <h2>{{ event().title }}</h2>
+  <h2>
+    @if (favourite()) { <span class="star">★</span> }
+    {{ event().title }}
+  </h2>
   <p class="meta">{{ event().location }} · {{ event().capacity }} places</p>
   @if (event().description) {
     <p>{{ event().description }}</p>
   }
-  <button type="button" (click)="interested.emit(event())">I'm interested</button>
+  <button type="button" (click)="toggled.emit(event())">
+    {{ favourite() ? 'Remove from favourites' : 'Add to favourites' }}
+  </button>
 </article>

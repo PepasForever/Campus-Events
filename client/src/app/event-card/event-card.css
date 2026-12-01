@@ -19,3 +19,44 @@ h2 {
   color: #666;
   font-size: 0.875rem;
 }
+.card.favourite {
+  border: 2px solid #e0a800;
+  background: #fffbea;
+}
+.star {
+  color: #e0a800;
+}
+button {
+  margin-top: 0.75rem;
+  padding: 0.6rem 1.2rem;
+  font-size: 1rem;
+  font-weight: 600;
+  color: white;
+  background: #0a4a96;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+}
+
+button:hover {
+  background: #083a78;
+}
+
+button:active {
+  transform: scale(0.97);
+}
+
+button:focus-visible {
+  outline: 3px solid #8ab4f8;
+  outline-offset: 2px;
+}
+
+.card.favourite button {
+  background: #e0a800;
+  color: #222;
+}
+
+.card.favourite button:hover {
+  background: #c79500;
+}
