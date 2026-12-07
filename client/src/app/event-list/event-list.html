@@ -1,19 +1,47 @@
+@if (stats(); as s) {
+  <section class="note stats-bar">
+    <span><strong>{{ s.count }}</strong> total events</span>
+    <span>·</span>
+    <span><strong>{{ s.totalCapacity }}</strong> total places</span>
+    <span>·</span>
+    @if (s.nextEvent; as next) {
+      <span>
+        Next up:
+        <a [routerLink]="['/events', next.id]">{{ next.title }}</a>
+        ({{ next.date | date: 'd MMM, HH:mm' }})
+      </span>
+    } @else {
+      <span>No upcoming events</span>
+    }
+  </section>
+}
 
-<input
-  type="search"
-  placeholder="Search events…"
-  [value]="search()"
-  (input)="search.set($any($event.target).value)"
-/>
+<div class="controls">
+  <input
+    type="search"
+    placeholder="Search events…"
+    [value]="search()"
+    (input)="search.set($any($event.target).value)"
+  />
+
+  <select
+    aria-label="Sort events"
+    [value]="sort()"
+    (change)="sort.set($any($event.target).value)"
+  >
+    <option value="date">Sort by date</option>
+    <option value="title">Sort by title</option>
+  </select>
+</div>
 
 @if (loading()) {
   <p>Loading events…</p>
 } @else if (error()) {
   <p class="error">{{ error() }}</p>
 } @else {
-  <p class="count">{{ visibleEvents().length }} of {{ events().length }} events</p>
+  <p class="count">{{ events().length }} events found</p>
   <div class="grid">
-    @for (event of visibleEvents(); track event.id) {
+    @for (event of events(); track event.id) {
       <app-event-card [event]="event" />
     } @empty {
       <p>No events match your search.</p>

@@ -1,9 +1,15 @@
 import { Injectable, inject } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { CampusEvent } from './campus-event';
 
 const API_URL = 'http://localhost:3000/api';
+
+export interface EventStats {
+  count: number;
+  totalCapacity: number;
+  nextEvent: CampusEvent | null;
+}
 
 @Injectable({
   providedIn: 'root',
@@ -11,11 +17,22 @@ const API_URL = 'http://localhost:3000/api';
 export class EventApi {
   private http = inject(HttpClient);
 
-  getAll(): Observable<CampusEvent[]> {
-    return this.http.get<CampusEvent[]>(`${API_URL}/events`);
+  getAll(q = '', sort = 'date'): Observable<CampusEvent[]> {
+    let params = new HttpParams();
+    if (q.trim()) {
+      params = params.set('q', q.trim());
+    }
+    if (sort) {
+      params = params.set('sort', sort);
+    }
+    return this.http.get<CampusEvent[]>(`${API_URL}/events`, { params });
   }
 
   getOne(id: number): Observable<CampusEvent> {
     return this.http.get<CampusEvent>(`${API_URL}/events/${id}`);
+  }
+
+  getStats(): Observable<EventStats> {
+    return this.http.get<EventStats>(`${API_URL}/stats`);
   }
 }

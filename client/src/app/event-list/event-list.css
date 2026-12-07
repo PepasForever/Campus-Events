@@ -43,3 +43,26 @@ select:focus-visible {
 .error {
   color: #b00020;
 }
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+.stats-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+}
+.stats-bar a {
+  color: #0a4a96;
+  font-weight: 600;
+  text-decoration: none;
+}
+.stats-bar a:hover {
+  text-decoration: underline;
+}
