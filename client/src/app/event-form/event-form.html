@@ -1,4 +1,5 @@
 <a routerLink="/">← All events</a>
+
 <h1>{{ id() ? 'Edit event' : 'New event' }}</h1>
 
 <form [formGroup]="form" (ngSubmit)="save()">
@@ -14,13 +15,21 @@
     Description
     <textarea formControlName="description" rows="4"></textarea>
   </label>
+  <p
+    class="counter"
+    [class.over-limit]="form.controls.description.hasError('maxlength')"
+  >
+    {{ form.controls.description.value.length }} / 500
+  </p>
 
   <label>
     Date and time
     <input type="datetime-local" formControlName="date" />
   </label>
-  @if (form.controls.date.touched && form.controls.date.invalid) {
+  @if (form.controls.date.touched && form.controls.date.hasError('required')) {
     <p class="field-error">Pick a date and time.</p>
+  } @else if (form.controls.date.touched && form.controls.date.hasError('past')) {
+    <p class="field-error">The event must be in the future.</p>
   }
 
   <label>
