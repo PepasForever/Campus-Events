@@ -16,22 +16,26 @@
   </section>
 }
 
-<div class="controls">
-  <input
-    type="search"
-    placeholder="Search events…"
-    [value]="search()"
-    (input)="search.set($any($event.target).value)"
-  />
+<div class="toolbar">
+  <div class="controls">
+    <input
+      type="search"
+      placeholder="Search events…"
+      [value]="search()"
+      (input)="search.set($any($event.target).value)"
+    />
 
-  <select
-    aria-label="Sort events"
-    [value]="sort()"
-    (change)="sort.set($any($event.target).value)"
-  >
-    <option value="date">Sort by date</option>
-    <option value="title">Sort by title</option>
-  </select>
+    <select
+      aria-label="Sort events"
+      [value]="sort()"
+      (change)="sort.set($any($event.target).value)"
+    >
+      <option value="date">Sort by date</option>
+      <option value="title">Sort by title</option>
+    </select>
+  </div>
+
+  <a routerLink="/events/new">+ New event</a>
 </div>
 
 @if (loading()) {
